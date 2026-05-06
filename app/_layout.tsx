@@ -1,24 +1,64 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { Tabs } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import React, { useCallback, useMemo } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import TabBar from '../components/TabBar';
+import { DeviceProvider } from '../contexts/DeviceProvider';
+import { FontSizeProvider } from '../contexts/FontSizeContext';
+import { LanguageProvider } from '../contexts/LanguageContext';
+import { ThemeProvider } from '../contexts/ThemeContext';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// ==================== КОНФИГУРАЦИЯ SPLASHSCREEN ====================
+// Настройка параметров заставки (splash screen)
+SplashScreen.setOptions({
+  duration: 1000, // Длительность показа в миллисекундах
+  fade: true, // Плавное исчезновение
+});
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+// ==================== КОНФИГУРАЦИЯ ТАБОВ ====================
+// Массив названий экранов для табов (соответствуют файлам в app/)
+const TAB_SCREENS = ['(home)', 'deals', 'closed', 'settings'] as const;
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+// ==================== КОМПОНЕНТ TABS LAYOUT ====================
+// Внутренний компонент для отрисовки табов
+// Вынесен отдельно для доступа к контекстам (Theme, Language)
+function TabsLayout() {
+  // Мемоизация компонента TabBar - не пересоздаётся при каждом рендере
+  const renderTabBar = useCallback((props: BottomTabBarProps) => <TabBar {...props} />, []);
+
+  // Мемоизация настроек экранов - объект создаётся один раз
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false, // Скрываем стандартный заголовок
+    }),
+    []
+  );
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Tabs tabBar={renderTabBar} screenOptions={screenOptions}>
+      {/* Динамическое создание экранов из массива TAB_SCREENS */}
+      {TAB_SCREENS.map((name) => (
+        <Tabs.Screen key={name} name={name} />
+      ))}
+    </Tabs>
+  );
+}
+
+// ==================== ROOT LAYOUT ====================
+// Корневой компонент приложения с провайдерами контекста
+export default function RootLayout() {
+  return (
+    <DeviceProvider>
+      <SafeAreaProvider>
+        <LanguageProvider>
+          <FontSizeProvider>
+            <ThemeProvider>
+              <TabsLayout />
+            </ThemeProvider>
+          </FontSizeProvider>
+        </LanguageProvider>
+      </SafeAreaProvider>
+    </DeviceProvider>
   );
 }
