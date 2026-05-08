@@ -171,13 +171,13 @@ const TabBar: React.FC<BottomTabBarProps> = memo(({ state, descriptors, navigati
   // ========== ЦВЕТА ==========
   const colors = useMemo(
     () => ({
-      tabBarBackground: theme.tabBarBg,
-      tabBarShadow: theme.tabBarShadow,
-      tabBarShadowOpacity: theme.tabBarShadowOpacity,
-      tabBarBorder: theme.tabBarBorder,
-      activeBackground: theme.tabActiveBg,
-      activeIcon: theme.tabActiveIcon,
-      inactiveIcon: theme.tabInactiveIcon,
+      navBarBackground: theme.navBarBg,
+      navShadowColor: theme.navShadowColor,
+      navShadowOpacity: theme.navShadowOpacity,
+      navBorder: theme.navBorder,
+      activeBackground: theme.navActiveBg,
+      activeIcon: theme.navActiveIcon,
+      inactiveIcon: theme.navInactiveIcon,
     }),
     [theme]
   );
@@ -203,21 +203,21 @@ const TabBar: React.FC<BottomTabBarProps> = memo(({ state, descriptors, navigati
     () =>
       Platform.select({
         ios: {
-          shadowColor: colors.tabBarShadow,
+          shadowColor: colors.navShadowColor,
           shadowOffset: { width: 0, height: -3 },
-          shadowOpacity: colors.tabBarShadowOpacity,
+          shadowOpacity: colors.navShadowOpacity,
           shadowRadius: 12,
         },
         android: {
           elevation: 16,
-          shadowColor: colors.tabBarShadow,
+          shadowColor: colors.navShadowColor,
         },
         web: {
-          boxShadow: `0px -3px 12px 0px rgba(0,0,0,${colors.tabBarShadowOpacity})`,
+          boxShadow: `0px -3px 12px 0px rgba(0,0,0,${colors.navShadowOpacity})`,
         },
         default: {},
       }),
-    [colors.tabBarShadow, colors.tabBarShadowOpacity]
+    [colors.navShadowColor, colors.navShadowOpacity]
   );
 
   // ========== ОБРАБОТЧИКИ ==========
@@ -261,8 +261,8 @@ const TabBar: React.FC<BottomTabBarProps> = memo(({ state, descriptors, navigati
           styles.tabbar,
           shadowStyle,
           {
-            backgroundColor: colors.tabBarBackground,
-            borderColor: colors.tabBarBorder,
+            backgroundColor: colors.navBarBackground,
+            borderColor: colors.navBorder,
             width: tabBarWidth,
             height: tabHeight,
             paddingHorizontal: paddingH,

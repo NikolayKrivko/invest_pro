@@ -38,7 +38,7 @@ export default function Toggle({ enabled, onToggle }: ToggleProps) {
       <View style={[styles.container, dynamicStyles.container]}>
         {enabled ? (
           <LinearGradient
-            colors={[theme.toggleGradientStart, theme.toggleGradientEnd]}
+            colors={[theme.switchGradientStart, theme.switchGradientEnd]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={StyleSheet.absoluteFill}
@@ -60,7 +60,7 @@ export default function Toggle({ enabled, onToggle }: ToggleProps) {
             styles.thumb,
             dynamicStyles.thumb,
             {
-              backgroundColor: theme.toggleThumb,
+              backgroundColor: theme.switchThumb,
               shadowColor: theme.shadow,
             },
           ]}

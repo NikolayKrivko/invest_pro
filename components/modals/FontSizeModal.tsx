@@ -67,7 +67,7 @@ const FontSizeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
             {
               padding: sp.md,
               borderRadius: sp.md,
-              backgroundColor: theme.previewBg,
+              backgroundColor: theme.sampleBg,
             },
           ]}
         >
@@ -77,7 +77,7 @@ const FontSizeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
               {
                 fontSize: previewFontSize,
                 lineHeight: sp.lg + sp.xs,
-                color: theme.previewText,
+                color: theme.sampleText,
               },
             ]}
           >
@@ -86,7 +86,7 @@ const FontSizeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
         </View>
       </View>
     ),
-    [sp, theme.previewBg, theme.previewText, previewFontSize, t]
+    [sp, theme.sampleBg, theme.sampleText, previewFontSize, t]
   );
 
   return (

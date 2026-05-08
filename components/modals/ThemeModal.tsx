@@ -31,7 +31,7 @@ const ThemeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
         icon: (
           <Sun
             size={iconSize}
-            color={settings.theme === 'light' ? theme.accent : theme.themeIconLight}
+            color={settings.theme === 'light' ? theme.accent : theme.colorAmber}
           />
         ),
       },
@@ -41,7 +41,7 @@ const ThemeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
         icon: (
           <Moon
             size={iconSize}
-            color={settings.theme === 'dark' ? theme.accent : theme.themeIconDark}
+            color={settings.theme === 'dark' ? theme.accent : theme.colorIndigo}
           />
         ),
       },
@@ -51,7 +51,7 @@ const ThemeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
         icon: (
           <Monitor
             size={iconSize}
-            color={settings.theme === 'system' ? theme.accent : theme.themeIconSystem}
+            color={settings.theme === 'system' ? theme.accent : theme.colorEmerald}
           />
         ),
       },
@@ -61,9 +61,9 @@ const ThemeModal = memo<BaseModalProps>(({ isOpen, onClose }) => {
       iconSize,
       settings.theme,
       theme.accent,
-      theme.themeIconLight,
-      theme.themeIconDark,
-      theme.themeIconSystem,
+      theme.colorAmber,
+      theme.colorIndigo,
+      theme.colorEmerald,
     ]
   );
 

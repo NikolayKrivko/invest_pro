@@ -4,17 +4,28 @@
  * Full colour palette for the app.
  * Every hardcoded colour literal in every component must map to a token here.
  *
+ * Naming rules:
+ *  - No component-specific names (e.g. no "donate", "tabBar", "toggle").
+ *  - Use semantic / structural names: nav*, switch*, promo*, sample*, icon*.
+ *  - Re-used literal colours are declared once as constants in themes.ts.
+ *
  * Groups:
  *  - App shell      : background, backgroundElevated, surface
- *  - Accent (purple): accent, accentLight, accentBg, accentGradientStart/End
+ *  - Accent (purple): accent, accentLight, accentBg
+ *  - Gradients      : gradientPrimaryStart/End, gradientSecondaryStart/End
  *  - Text           : textPrimary, textSecondary, textMuted, textOnAccent
  *  - Borders        : border, borderStrong, borderSubtle
  *  - Interactive    : controlBg, controlIcon (close-button, chips, badges)
  *  - Selection      : selectedBg, selectedText, selectedSublabel
  *  - Cards / modals : itemBg, itemBorder
- *  - Preview        : previewBg, previewText
- *  - Tab bar        : tabBarBg, tabActiveBg, tabActiveIcon, tabInactiveIcon
- *  - Donate card    : donateGradientStart, donateGradientEnd, donateBtnBg, donateBtnText
+ *  - Sample box     : sampleBg, sampleText (e.g. font-size preview)
+ *  - Navigation     : navBarBg, navShadowColor, navShadowOpacity, navBorder,
+ *                     navActiveBg, navActiveIcon, navInactiveIcon
+ *  - Promo / CTA    : promoBtnBg, promoBtnText
+ *  - Icon accents   : iconAccentBg, iconInfoBg, iconSuccessBg, iconWarningBg
+ *  - Chart / misc   : colorAmber, colorIndigo, colorEmerald
+ *  - Overlay        : overlay, shadow
+ *  - Switch         : switchGradientStart/End, switchThumb
  *  - Semantic states: error, errorBg, success, successBg, disabled, disabledBg
  */
 export interface ThemeColors {
@@ -33,10 +44,16 @@ export interface ThemeColors {
   accentLight: string;
   /** Very faint accent fill — selected card background */
   accentBg: string;
-  /** Gradient start for donate card / top shimmer */
-  accentGradientStart: string;
-  /** Gradient end for donate card */
-  accentGradientEnd: string;
+
+  // ── Gradients ─────────────────────────────────────────────
+  /** Primary gradient start (used in headers, top shimmer) */
+  gradientPrimaryStart: string;
+  /** Primary gradient end */
+  gradientPrimaryEnd: string;
+  /** Secondary gradient start (used in promo cards, donate) */
+  gradientSecondaryStart: string;
+  /** Secondary gradient end */
+  gradientSecondaryEnd: string;
 
   // ── Text ──────────────────────────────────────────────────
   /** Main body / title text */
@@ -74,37 +91,39 @@ export interface ThemeColors {
   /** Border of an unselected option card */
   itemBorder: string;
 
-  // ── Preview box (FontSizeModal) ───────────────────────────
-  previewBg: string;
-  previewText: string;
+  // ── Sample box (e.g. FontSizeModal preview) ──────────────
+  /** Background of a demo / preview box */
+  sampleBg: string;
+  /** Text colour inside a demo / preview box */
+  sampleText: string;
 
-  // ── Tab bar ───────────────────────────────────────────────
-  tabBarBg: string;
+  // ── Navigation bar (tab bar) ──────────────────────────────
+  navBarBg: string;
   /** Shadow base colour (hex, not rgba — required for iOS shadowColor) */
-  tabBarShadow: string;
+  navShadowColor: string;
   /** Shadow opacity — separate from color for correct iOS shadow rendering */
-  tabBarShadowOpacity: number;
-  /** Top border / separator colour for the tab bar */
-  tabBarBorder: string;
-  tabActiveBg: string;
-  tabActiveIcon: string;
-  tabInactiveIcon: string;
+  navShadowOpacity: number;
+  /** Top border / separator colour for the nav bar */
+  navBorder: string;
+  navActiveBg: string;
+  navActiveIcon: string;
+  navInactiveIcon: string;
 
-  // ── Donate card ───────────────────────────────────────────
-  donateGradientStart: string;
-  donateGradientEnd: string;
-  donateBtnBg: string;
-  donateBtnText: string;
+  // ── Promo / CTA card ─────────────────────────────────────
+  /** Promo card button background */
+  promoBtnBg: string;
+  /** Promo card button text colour */
+  promoBtnText: string;
 
-  // ── Settings icon backgrounds ─────────────────────────────
-  /** Background for theme icon (purple) */
-  settingsIconThemeBg: string;
-  /** Background for language icon (blue) */
-  settingsIconLanguageBg: string;
-  /** Background for font-size / contact icon (green) */
-  settingsIconGreenBg: string;
-  /** Background for report-bug icon (orange) */
-  settingsIconBugBg: string;
+  // ── Icon accent backgrounds ───────────────────────────────
+  /** Purple icon background (theme, branding) */
+  iconAccentBg: string;
+  /** Blue icon background (language, info) */
+  iconInfoBg: string;
+  /** Green icon background (success, contact) */
+  iconSuccessBg: string;
+  /** Orange icon background (warning, bug report) */
+  iconWarningBg: string;
 
   // ── Overlay / shadow ──────────────────────────────────────
   /** Dimmed modal backdrop overlay */
@@ -112,23 +131,23 @@ export interface ThemeColors {
   /** Generic shadow colour (hex — required by iOS shadowColor) */
   shadow: string;
 
-  // ── Toggle switch ─────────────────────────────────────────
-  /** Toggle ON gradient start */
-  toggleGradientStart: string;
-  /** Toggle ON gradient end */
-  toggleGradientEnd: string;
-  /** Toggle thumb / knob colour */
-  toggleThumb: string;
+  // ── Switch / toggle ─────────────────────────────────────
+  /** Switch ON gradient start */
+  switchGradientStart: string;
+  /** Switch ON gradient end */
+  switchGradientEnd: string;
+  /** Switch thumb / knob colour */
+  switchThumb: string;
 
-  // ── Theme modal icon colours (unselected state) ───────────
-  /** Sun icon tint when not selected */
-  themeIconLight: string;
-  /** Moon icon tint when not selected */
-  themeIconDark: string;
-  /** Monitor icon tint when not selected */
-  themeIconSystem: string;
+  // ── Extra palette colours (charts, misc icons) ──────────
+  /** Amber / orange — sun icon, chart slice */
+  colorAmber: string;
+  /** Indigo — moon icon, chart slice */
+  colorIndigo: string;
+  /** Emerald / green — monitor icon, chart slice */
+  colorEmerald: string;
 
-  // ── Semantic states ───────────────────────────────────────
+  // ── Semantic states ─────────────────────────────────────
   /** Error / destructive colour (red family) */
   error: string;
   /** Faint error background (for input borders, banners) */

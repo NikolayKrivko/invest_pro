@@ -1,3 +1,4 @@
+import { PortfolioProvider } from '@/store/portfolioStore';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Tabs } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -54,7 +55,9 @@ export default function RootLayout() {
         <LanguageProvider>
           <FontSizeProvider>
             <ThemeProvider>
-              <TabsLayout />
+              <PortfolioProvider>
+                <TabsLayout />
+              </PortfolioProvider>
             </ThemeProvider>
           </FontSizeProvider>
         </LanguageProvider>

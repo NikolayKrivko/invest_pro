@@ -20,10 +20,10 @@ export interface TabIconConfig {
 // ==================== TAB COLORS ====================
 
 export interface TabColors {
-  tabBarBackground: string;
-  tabBarShadow: string;
-  tabBarShadowOpacity: number;
-  tabBarBorder: string;
+  navBarBackground: string;
+  navShadowColor: string;
+  navShadowOpacity: number;
+  navBorder: string;
   activeBackground: string;
   activeIcon: string;
   inactiveIcon: string;

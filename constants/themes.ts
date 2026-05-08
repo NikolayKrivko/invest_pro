@@ -7,14 +7,25 @@
 
 import { ThemeColors } from '../types/theme.types';
 
-// ==================== ACCENT CONSTANTS ====================
-// Shared across both themes — accent is always purple.
+// ==================== SHARED CONSTANTS ====================
+// These colours are reused across both themes or inside a single theme.
+// Declaring them once eliminates duplication and makes updates trivial.
 
 const ACCENT = '#8b5cf6';
 const ACCENT_LIGHT = '#a78bfa';
 const ACCENT_BG_DARK = 'rgba(139, 92, 246, 0.1)';
 const ACCENT_BG_LIGHT = '#f5f3ff';
 const TEXT_ON_ACCENT = '#ffffff';
+const BLACK = '#000000';
+
+// Semantic palette — used for icons, badges, chart slices, etc.
+const AMBER = '#f59e0b';
+const INDIGO = '#818cf8';
+const EMERALD = '#10b981';
+const ORANGE = '#f97316';
+const BLUE = '#3b82f6';
+const PINK = '#ec4899';
+const INDIGO_DEEP = '#6366f1';
 
 // ==================== PALETTES ====================
 
@@ -26,14 +37,18 @@ export const THEMES: Record<'light' | 'dark', ThemeColors> = {
     // ── App shell ──────────────────────────────────
     background: '#f9fafb',
     backgroundElevated: '#f0f4f8',
-    surface: '#ffffff',
+    surface: TEXT_ON_ACCENT,
 
     // ── Accent ─────────────────────────────────────
     accent: ACCENT,
     accentLight: ACCENT_LIGHT,
     accentBg: ACCENT_BG_LIGHT,
-    accentGradientStart: '#8b5cf6',
-    accentGradientEnd: '#ec4899',
+
+    // ── Gradients ──────────────────────────────────
+    gradientPrimaryStart: ACCENT,
+    gradientPrimaryEnd: PINK,
+    gradientSecondaryStart: ACCENT,
+    gradientSecondaryEnd: PINK,
 
     // ── Text ───────────────────────────────────────
     textPrimary: '#111827',
@@ -57,44 +72,42 @@ export const THEMES: Record<'light' | 'dark', ThemeColors> = {
     itemBg: '#f9fafb',
     itemBorder: '#f3f4f6',
 
-    // ── Preview box ────────────────────────────────
-    previewBg: '#f9fafb',
-    previewText: '#4b5563',
+    // ── Sample / preview box ───────────────────────
+    sampleBg: '#f9fafb',
+    sampleText: '#4b5563',
 
-    // ── Tab bar ────────────────────────────────────
-    tabBarBg: '#ffffff',
-    tabBarShadow: '#000000',
-    tabBarShadowOpacity: 0.1,
-    tabBarBorder: 'rgba(0, 0, 0, 0.08)',
-    tabActiveBg: `${ACCENT}18`,
-    tabActiveIcon: ACCENT,
-    tabInactiveIcon: '#9ca3af',
+    // ── Navigation bar ─────────────────────────────
+    navBarBg: TEXT_ON_ACCENT,
+    navShadowColor: BLACK,
+    navShadowOpacity: 0.1,
+    navBorder: 'rgba(0, 0, 0, 0.08)',
+    navActiveBg: `${ACCENT}18`,
+    navActiveIcon: ACCENT,
+    navInactiveIcon: '#9ca3af',
 
-    // ── Donate card ────────────────────────────────
-    donateGradientStart: '#8b5cf6',
-    donateGradientEnd: '#ec4899',
-    donateBtnBg: '#ffffff',
-    donateBtnText: '#7c3aed',
+    // ── Promo / CTA card ───────────────────────────
+    promoBtnBg: TEXT_ON_ACCENT,
+    promoBtnText: '#7c3aed',
 
-    // ── Settings icon backgrounds ─────────────────
-    settingsIconThemeBg: '#8b5cf6',
-    settingsIconLanguageBg: '#3b82f6',
-    settingsIconGreenBg: '#10b981',
-    settingsIconBugBg: '#f97316',
+    // ── Icon accent backgrounds ───────────────────
+    iconAccentBg: ACCENT,
+    iconInfoBg: BLUE,
+    iconSuccessBg: EMERALD,
+    iconWarningBg: ORANGE,
 
     // ── Overlay / shadow ──────────────────────────
     overlay: 'rgba(0,0,0,0.6)',
-    shadow: '#000000',
+    shadow: BLACK,
 
-    // ── Toggle switch ─────────────────────────────
-    toggleGradientStart: '#8b5cf6',
-    toggleGradientEnd: '#6366f1',
-    toggleThumb: '#ffffff',
+    // ── Switch / toggle ───────────────────────────
+    switchGradientStart: ACCENT,
+    switchGradientEnd: INDIGO_DEEP,
+    switchThumb: TEXT_ON_ACCENT,
 
-    // ── Theme modal icon colours ──────────────────
-    themeIconLight: '#f59e0b',
-    themeIconDark: '#818cf8',
-    themeIconSystem: '#10b981',
+    // ── Extra palette colours ─────────────────────
+    colorAmber: AMBER,
+    colorIndigo: INDIGO,
+    colorEmerald: EMERALD,
 
     // ── Semantic states ────────────────────────────
     error: '#ef4444',
@@ -118,11 +131,15 @@ export const THEMES: Record<'light' | 'dark', ThemeColors> = {
     accent: ACCENT,
     accentLight: ACCENT_LIGHT,
     accentBg: ACCENT_BG_DARK,
-    accentGradientStart: '#312e81',
-    accentGradientEnd: '#4c1d95',
+
+    // ── Gradients ──────────────────────────────────
+    gradientPrimaryStart: '#312e81',
+    gradientPrimaryEnd: '#4c1d95',
+    gradientSecondaryStart: '#312e81',
+    gradientSecondaryEnd: '#7c3aed',
 
     // ── Text ───────────────────────────────────────
-    textPrimary: '#ffffff',
+    textPrimary: TEXT_ON_ACCENT,
     textSecondary: '#9ca3af',
     textMuted: '#6b7280',
     textOnAccent: TEXT_ON_ACCENT,
@@ -143,44 +160,42 @@ export const THEMES: Record<'light' | 'dark', ThemeColors> = {
     itemBg: 'rgba(55, 65, 81, 0.3)',
     itemBorder: '#374151',
 
-    // ── Preview box ────────────────────────────────
-    previewBg: 'rgba(55, 65, 81, 0.3)',
-    previewText: '#d1d5db',
+    // ── Sample / preview box ───────────────────────
+    sampleBg: 'rgba(55, 65, 81, 0.3)',
+    sampleText: '#d1d5db',
 
-    // ── Tab bar ────────────────────────────────────
-    tabBarBg: '#1e293b',
-    tabBarShadow: '#000000',
-    tabBarShadowOpacity: 0.4,
-    tabBarBorder: 'rgba(255, 255, 255, 0.08)',
-    tabActiveBg: `${ACCENT}20`,
-    tabActiveIcon: ACCENT,
-    tabInactiveIcon: '#94a3b8',
+    // ── Navigation bar ─────────────────────────────
+    navBarBg: '#1e293b',
+    navShadowColor: BLACK,
+    navShadowOpacity: 0.4,
+    navBorder: 'rgba(255, 255, 255, 0.08)',
+    navActiveBg: `${ACCENT}20`,
+    navActiveIcon: ACCENT,
+    navInactiveIcon: '#94a3b8',
 
-    // ── Donate card ────────────────────────────────
-    donateGradientStart: '#312e81',
-    donateGradientEnd: '#7c3aed',
-    donateBtnBg: ACCENT,
-    donateBtnText: '#ffffff',
+    // ── Promo / CTA card ───────────────────────────
+    promoBtnBg: ACCENT,
+    promoBtnText: TEXT_ON_ACCENT,
 
-    // ── Settings icon backgrounds ─────────────────
-    settingsIconThemeBg: '#8b5cf6',
-    settingsIconLanguageBg: '#3b82f6',
-    settingsIconGreenBg: '#10b981',
-    settingsIconBugBg: '#f97316',
+    // ── Icon accent backgrounds ───────────────────
+    iconAccentBg: ACCENT,
+    iconInfoBg: BLUE,
+    iconSuccessBg: EMERALD,
+    iconWarningBg: ORANGE,
 
     // ── Overlay / shadow ──────────────────────────
     overlay: 'rgba(0,0,0,0.6)',
-    shadow: '#000000',
+    shadow: BLACK,
 
-    // ── Toggle switch ─────────────────────────────
-    toggleGradientStart: '#8b5cf6',
-    toggleGradientEnd: '#6366f1',
-    toggleThumb: '#ffffff',
+    // ── Switch / toggle ───────────────────────────
+    switchGradientStart: ACCENT,
+    switchGradientEnd: INDIGO_DEEP,
+    switchThumb: TEXT_ON_ACCENT,
 
-    // ── Theme modal icon colours ──────────────────
-    themeIconLight: '#f59e0b',
-    themeIconDark: '#818cf8',
-    themeIconSystem: '#10b981',
+    // ── Extra palette colours ─────────────────────
+    colorAmber: AMBER,
+    colorIndigo: INDIGO,
+    colorEmerald: EMERALD,
 
     // ── Semantic states ────────────────────────────
     error: '#f87171',

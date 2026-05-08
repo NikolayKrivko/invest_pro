@@ -148,7 +148,7 @@ export default function SettingsPage() {
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
       <LinearGradient
-        colors={[`${theme.accentGradientStart}30`, 'transparent']}
+        colors={[`${theme.gradientPrimaryStart}30`, 'transparent']}
         style={[styles.topGradient, dynamicStyles.topGradient]}
       />
 
@@ -179,7 +179,7 @@ export default function SettingsPage() {
             <SettingsGroup title={t('appearance')} delay={50}>
               <SettingsItem
                 icon={<Palette size={iconSize} color={theme.textOnAccent} />}
-                iconBg={theme.settingsIconThemeBg}
+                iconBg={theme.iconAccentBg}
                 label={t('theme')}
                 value={themeLabels[settings.theme]}
                 onPress={() => setShowTheme(true)}
@@ -187,7 +187,7 @@ export default function SettingsPage() {
               />
               <SettingsItem
                 icon={<Globe size={iconSize} color={theme.textOnAccent} />}
-                iconBg={theme.settingsIconLanguageBg}
+                iconBg={theme.iconInfoBg}
                 label={t('language')}
                 value={languageNames[settings.language]}
                 onPress={() => setShowLanguage(true)}
@@ -195,7 +195,7 @@ export default function SettingsPage() {
               />
               <SettingsItem
                 icon={<Type size={iconSize} color={theme.textOnAccent} />}
-                iconBg={theme.settingsIconGreenBg}
+                iconBg={theme.iconSuccessBg}
                 label={t('fontSize')}
                 value={fontSizeLabels[settings.fontSize]}
                 onPress={() => setShowFontSize(true)}
@@ -207,14 +207,14 @@ export default function SettingsPage() {
             <SettingsGroup title={t('support')} delay={150}>
               <SettingsItem
                 icon={<MessageCircle size={iconSize} color={theme.textOnAccent} />}
-                iconBg={theme.settingsIconGreenBg}
+                iconBg={theme.iconSuccessBg}
                 label={t('contactUs')}
                 onPress={handleContactUs}
                 showChevron
               />
               <SettingsItem
                 icon={<Bug size={iconSize} color={theme.textOnAccent} />}
-                iconBg={theme.settingsIconBugBg}
+                iconBg={theme.iconWarningBg}
                 label={t('reportBug')}
                 onPress={handleReportBug}
                 showChevron
@@ -229,7 +229,7 @@ export default function SettingsPage() {
               style={dynamicStyles.donateMargin}
             >
               <LinearGradient
-                colors={[theme.donateGradientStart, theme.donateGradientEnd]}
+                colors={[theme.gradientSecondaryStart, theme.gradientSecondaryEnd]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={[styles.donateCard, dynamicStyles.donateCard, { shadowColor: theme.accent }]}
@@ -275,14 +275,14 @@ export default function SettingsPage() {
                   style={[
                     styles.donateButton,
                     dynamicStyles.donateButton,
-                    { backgroundColor: theme.donateBtnBg },
+                    { backgroundColor: theme.promoBtnBg },
                   ]}
                 >
                   <Text
                     style={[
                       styles.donateButtonText,
                       dynamicStyles.donateButtonText,
-                      { color: theme.donateBtnText },
+                      { color: theme.promoBtnText },
                     ]}
                   >
                     {t('donateButton')}
